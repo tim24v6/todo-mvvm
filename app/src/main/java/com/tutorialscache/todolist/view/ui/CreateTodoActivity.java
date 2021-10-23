@@ -1,23 +1,23 @@
 package com.tutorialscache.todolist.view.ui;
 
-        import androidx.appcompat.app.AppCompatActivity;
-        import android.app.DatePickerDialog;
-        import android.content.Intent;
-        import android.os.Bundle;
-        import android.view.Menu;
-        import android.view.MenuInflater;
-        import android.view.MenuItem;
-        import android.view.View;
-        import android.widget.DatePicker;
-        import android.widget.EditText;
-        import android.widget.Toast;
-        import com.tutorialscache.todolist.R;
-        import com.tutorialscache.todolist.utils.Constants;
-        import java.text.ParseException;
-        import java.text.SimpleDateFormat;
-        import java.util.Calendar;
-        import java.util.Date;
-        import java.util.Locale;
+import androidx.appcompat.app.AppCompatActivity;
+import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.DatePicker;
+import android.widget.EditText;
+import android.widget.Toast;
+import com.tutorialscache.todolist.R;
+import com.tutorialscache.todolist.utils.Constants;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class CreateTodoActivity extends AppCompatActivity {
 
@@ -26,15 +26,18 @@ public class CreateTodoActivity extends AppCompatActivity {
     private static Date eventDate;
     private String startDateStr;
     private Calendar myCalendar;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_todo);
         editTextTitle = findViewById(R.id.et_todo_title);
         editTextTime = findViewById(R.id.et_todo_content);
+
         //set it as current date.
         String date_n = new SimpleDateFormat("dd MMM, yyyy", Locale.getDefault()).format(new Date());
         editTextTime.setText(date_n);
+
         //to disable editing in date section
         editTextTime.setKeyListener(null);
         editTextTime.setOnClickListener(new View.OnClickListener() {
@@ -45,6 +48,7 @@ public class CreateTodoActivity extends AppCompatActivity {
         });
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_arrow_back);
         Intent intent = getIntent();
+
         //condition to check id user sends id form main activity then the title will change accordingly
         if (intent.hasExtra(Constants.EXTRA_ID)) {
             setTitle("Edit Todo");
@@ -74,6 +78,7 @@ public class CreateTodoActivity extends AppCompatActivity {
     private void saveTodo() {
         String title = editTextTitle.getText().toString();
         String time = editTextTime.getText().toString();
+
         //check if time or date id empty
         if (title.trim().isEmpty() || time.trim().isEmpty())
         {

@@ -18,15 +18,19 @@ public class TodoModel {
     @ColumnInfo(name = "todo_title")
     private String title;
 
+    /*@ColumnInfo(name = "todo_description")
+    private String description;*/
+
     @ColumnInfo(name = "todo_createdAt")
     private String created_at;
 
     // status is initialized with 0
-    @ColumnInfo(name="status_check")
-    private int status=0;
+    @ColumnInfo(name = "status_check")
+    private int status = 0;
 
     public TodoModel(String title, String created_at) {
         this.title = title;
+//        this.description = description;
         this.created_at = created_at;
     }
 

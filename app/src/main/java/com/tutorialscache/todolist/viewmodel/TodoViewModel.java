@@ -9,19 +9,20 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
 public class TodoViewModel extends AndroidViewModel {
-    private TodoRepository repository;
-    private LiveData<List<TodoModel>> todolist,completedTasks;
-    private LiveData<Integer> completed,pending;
 
-    //constructor of todoviewModel
+    private TodoRepository repository;
+    private LiveData<List<TodoModel>> todolist, completedTasks;
+    private LiveData<Integer> completed, pending;
+
+    //constructor of todoViewModel
     public TodoViewModel(@NonNull Application application)
     {
         super(application);
-        repository=new TodoRepository(application);
-        todolist=repository.getAllNotes();
-        completedTasks=repository.getCompletedTodo();
-        completed=repository.getCompleted();
-        pending=repository.getPending();
+        repository = new TodoRepository(application);
+        todolist = repository.getAllNotes();
+        completedTasks = repository.getCompletedTodo();
+        completed = repository.getCompleted();
+        pending = repository.getPending();
     }
 
     //our activities will use these methods

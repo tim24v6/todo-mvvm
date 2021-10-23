@@ -25,25 +25,29 @@ import com.tutorialscache.todolist.viewmodel.TodoViewModel;
 import java.util.List;
 
 public class TodoActivity extends AppCompatActivity {
+
     TodoViewModel todoViewModel;
     RecyclerView recyclerView;
     TodoListAdapter todoListAdapter;
     FloatingActionButton floatingActionButton;
     ImageView emptyImage;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_todo);
-        emptyImage=findViewById(R.id.empty);
+        emptyImage = findViewById(R.id.empty);
+
         //configuring recycler view
         recyclerView = findViewById(R.id.rv_todo_list);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setHasFixedSize(true);
+
         // setting adapter in recycler view
-        todoListAdapter=new TodoListAdapter();
+        todoListAdapter = new TodoListAdapter();
         recyclerView.setAdapter(todoListAdapter);
         //
-        floatingActionButton=findViewById(R.id.fab_new_todo);
+        floatingActionButton = findViewById(R.id.fab_new_todo);
         floatingActionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -51,8 +55,10 @@ public class TodoActivity extends AppCompatActivity {
                 startActivityForResult(intent, Constants.ADD_TODO);
             }
         });
+
         //getting access to view model class
-        todoViewModel= ViewModelProviders.of(this).get(TodoViewModel.class);
+        todoViewModel = ViewModelProviders.of(this).get(TodoViewModel.class);
+
         //add observer to for view model getTodolist()(LiveData)
         todoViewModel.getTodolist().observe(this, new Observer<List<TodoModel>>() {
             @Override
@@ -180,14 +186,12 @@ public class TodoActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(final MenuItem item) {
 
-        if (item.getItemId()==R.id.deleteall)
-        {
+        if (item.getItemId() == R.id.deleteall) {
             //Alert Dialog for deleting all todo
             new AlertDialog.Builder(TodoActivity.this)
                     .setTitle("Delete")
                     .setMessage("Are you sure you want to delete all todo's?")
-                    .setPositiveButton("Delete", new DialogInterface.OnClickListener()
-                    {
+                    .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface dialog, int which) {
                             todoViewModel.deleteAll();
                             Toast.makeText(TodoActivity.this, "All todo's deleted", Toast.LENGTH_SHORT).show();
@@ -200,9 +204,8 @@ public class TodoActivity extends AppCompatActivity {
                         }
                     }).setCancelable(true).show();
         }
-        if (item.getItemId()==R.id.completed)
-        {
-            Intent intent=new Intent(TodoActivity.this, CompletedTodoActivity.class);
+        if (item.getItemId()==R.id.completed) {
+            Intent intent = new Intent(TodoActivity.this, CompletedTodoActivity.class);
             startActivity(intent);
         }
         return true;

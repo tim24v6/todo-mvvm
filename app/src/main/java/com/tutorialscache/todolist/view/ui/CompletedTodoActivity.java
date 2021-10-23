@@ -19,23 +19,26 @@ import com.tutorialscache.todolist.viewmodel.TodoViewModel;
 import java.util.List;
 
 public class CompletedTodoActivity extends AppCompatActivity {
+
     TodoViewModel todoViewModel;
     RecyclerView recyclerView;
     CompletedListAdapter completedListAdapter;
     ImageView emptyImage;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_completed_todo);
-        emptyImage=findViewById(R.id.empty);
-        //RecyclerVeiw configuration
+        emptyImage = findViewById(R.id.empty);
+
+        // RecyclerView configuration
         recyclerView = findViewById(R.id.tv_item_completed);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setHasFixedSize(true);
-        //setting recyclerView to listAdapter
-        completedListAdapter=new CompletedListAdapter();
+        // setting recyclerView to listAdapter
+        completedListAdapter = new CompletedListAdapter();
         recyclerView.setAdapter(completedListAdapter);
-        //to show enable home back button
+        // to show enable home back button
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_arrow_back);
         setTitle("Completed Todo");
 
@@ -51,12 +54,10 @@ public class CompletedTodoActivity extends AppCompatActivity {
         todoViewModel.getCompleted().observe(this, new Observer<Integer>() {
             @Override
             public void onChanged(Integer integer) {
-                if (integer==0)
-                {
+                if (integer == 0) {
                     recyclerView.setVisibility(View.GONE);
                     emptyImage.setVisibility(View.VISIBLE);
-                }
-                else {
+                } else {
                     recyclerView.setVisibility(View.VISIBLE);
                     emptyImage.setVisibility(View.GONE);
                 }
@@ -103,14 +104,7 @@ public class CompletedTodoActivity extends AppCompatActivity {
                         dialog.dismiss();
                     }
                 }).setCancelable(true).show();
-
             }
         });
-
     }
-
-
-
 }
-
-

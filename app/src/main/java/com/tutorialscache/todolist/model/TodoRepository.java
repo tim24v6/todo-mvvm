@@ -12,18 +12,18 @@ import java.util.List;
 import androidx.lifecycle.LiveData;
 
 public class TodoRepository {
-    private TodoDao todoDao;
-    private LiveData<List<TodoModel>> todolist,completedTodo;
-    private LiveData<Integer> pending,completed;
 
-    public TodoRepository(Application application)
-    {
+    private TodoDao todoDao;
+    private LiveData<List<TodoModel>> todolist, completedTodo;
+    private LiveData<Integer> pending, completed;
+
+    public TodoRepository(Application application) {
         TodoDatabase database = TodoDatabase.getInstance(application);
         todoDao = database.todoDao();
         todolist = todoDao.getAllNotes();
-        completedTodo= todoDao.comletedTasks();
-        pending=todoDao.totalPendingTask();
-        completed=todoDao.totalCompletedTaks();
+        completedTodo = todoDao.comletedTasks(); // list
+        pending = todoDao.totalPendingTask();
+        completed = todoDao.totalCompletedTaks(); // number
     }
     //our viewmodel will access these mathods
     public void insert(TodoModel todo) {
