@@ -1,10 +1,5 @@
 package com.tutorialscache.todolist.view.ui;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModelProviders;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
@@ -12,10 +7,18 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.tutorialscache.todolist.R;
 import com.tutorialscache.todolist.model.entity.TodoModel;
 import com.tutorialscache.todolist.view.ui.adapter.CompletedListAdapter;
 import com.tutorialscache.todolist.viewmodel.TodoViewModel;
+
 import java.util.List;
 
 public class CompletedTodoActivity extends AppCompatActivity {
@@ -43,7 +46,8 @@ public class CompletedTodoActivity extends AppCompatActivity {
         setTitle("Completed Todo");
 
         //getting access to view model class
-        todoViewModel= ViewModelProviders.of(this).get(TodoViewModel.class);
+//        todoViewModel= ViewModelProviders.of(this).get(TodoViewModel.class);
+        todoViewModel = new ViewModelProvider(this).get(TodoViewModel.class);
         todoViewModel.getCompletedTasks().observe(this, new Observer<List<TodoModel>>() {
             @Override
             public void onChanged(List<TodoModel> todoModels) {
@@ -74,15 +78,15 @@ public class CompletedTodoActivity extends AppCompatActivity {
                         .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int which) {
                                 todoViewModel.delete(todoModel);
-                                Log.d("response", "Deleted Item"+todoModel.toString()+"");
+                                Log.d("response", "Deleted Item" + todoModel.toString() + "");
                                 Toast.makeText(CompletedTodoActivity.this, "Todo deleted", Toast.LENGTH_SHORT).show();
                             }
                         }).setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                    }
-                }).setCancelable(true).show();
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                dialog.dismiss();
+                            }
+                        }).setCancelable(true).show();
             }
 
             @Override
@@ -95,15 +99,15 @@ public class CompletedTodoActivity extends AppCompatActivity {
                             public void onClick(DialogInterface dialog, int which) {
                                 todoModel.setStatus(0);
                                 todoViewModel.update(todoModel);
-                                Log.d("response", "Deleted Item"+todoModel.toString()+"");
+                                Log.d("response", "Deleted Item" + todoModel.toString() + "");
                                 Toast.makeText(CompletedTodoActivity.this, "Todo deleted", Toast.LENGTH_SHORT).show();
                             }
                         }).setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                    }
-                }).setCancelable(true).show();
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                dialog.dismiss();
+                            }
+                        }).setCancelable(true).show();
             }
         });
     }

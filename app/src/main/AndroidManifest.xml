@@ -11,18 +11,24 @@
         android:supportsRtl="true"
         tools:ignore="GoogleAppIndexingWarning"
         android:theme="@style/AppTheme">
-        <activity android:name=".view.ui.CompletedTodoActivity"
+
+        <activity
+            android:name=".view.ui.CompletedTodoActivity"
             android:parentActivityName=".view.ui.TodoActivity">
         </activity>
-        <activity android:name=".view.ui.CreateTodoActivity"
+
+        <activity
+            android:name=".view.ui.CreateTodoActivity"
             android:parentActivityName=".view.ui.TodoActivity"/>
-        <activity android:name=".view.ui.TodoActivity">
+
+        <activity
+            android:name=".view.ui.TodoActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
 
+    </application>
 </manifest>

@@ -1,10 +1,5 @@
 package com.tutorialscache.todolist.view.ui;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModelProviders;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -16,12 +11,20 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.tutorialscache.todolist.R;
 import com.tutorialscache.todolist.model.entity.TodoModel;
 import com.tutorialscache.todolist.utils.Constants;
 import com.tutorialscache.todolist.view.ui.adapter.TodoListAdapter;
 import com.tutorialscache.todolist.viewmodel.TodoViewModel;
+
 import java.util.List;
 
 public class TodoActivity extends AppCompatActivity {
@@ -56,8 +59,9 @@ public class TodoActivity extends AppCompatActivity {
             }
         });
 
-        //getting access to view model class
-        todoViewModel = ViewModelProviders.of(this).get(TodoViewModel.class);
+        //getting access to view model class (deprecated)
+//        todoViewModel = ViewModelProviders.of(this).get(TodoViewModel.class);
+        todoViewModel = new ViewModelProvider(this).get(TodoViewModel.class);
 
         //add observer to for view model getTodolist()(LiveData)
         todoViewModel.getTodolist().observe(this, new Observer<List<TodoModel>>() {
